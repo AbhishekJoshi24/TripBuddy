@@ -225,9 +225,39 @@
   .travel-page {
     position: relative;
     isolation: isolate;
+    overflow: hidden;
     background:
       radial-gradient(ellipse at 12% 18%, rgb(203 223 196 / 30%), transparent 34%),
       radial-gradient(ellipse at 88% 72%, rgb(231 212 174 / 24%), transparent 34%);
+  }
+
+  .travel-page::before {
+    position: absolute;
+    z-index: -1;
+    inset: -20%;
+    background:
+      radial-gradient(ellipse at 18% 24%, rgb(131 187 154 / 19%), transparent 30%),
+      radial-gradient(ellipse at 82% 65%, rgb(234 192 115 / 18%), transparent 31%),
+      radial-gradient(ellipse at 52% 95%, rgb(113 172 179 / 14%), transparent 28%);
+    content: "";
+    animation: travelClouds 30s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  .travel-page::after {
+    position: absolute;
+    z-index: -1;
+    top: 5.5rem;
+    left: -3rem;
+    color: rgb(23 107 85 / 16%);
+    content: "✈";
+    font-size: 1.5rem;
+    animation: backgroundFlight 34s linear infinite;
+    pointer-events: none;
+  }
+
+  .dark .travel-page::after {
+    color: rgb(139 198 165 / 22%);
   }
 
   .travel-glow-sun {
@@ -258,6 +288,120 @@
     animation: photoDrift 28s ease-in-out infinite alternate;
   }
 
+  .travel-hero {
+    background-image:
+      linear-gradient(90deg, rgb(13 39 33 / 88%) 0%, rgb(15 45 38 / 66%) 48%, rgb(15 45 38 / 22%) 100%),
+      url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2200&q=90");
+    background-position: center;
+    background-size: cover, 110% 110%;
+    animation: heroLandscapeDrift 28s ease-in-out infinite alternate;
+  }
+
+  .travel-hero::after {
+    z-index: 1;
+    top: 18%;
+    color: rgb(255 255 255 / 82%);
+    font-size: 2rem;
+    text-shadow: 0 4px 14px rgb(0 0 0 / 24%);
+  }
+
+  .travel-hero .hero-title {
+    color: #fff;
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+  }
+
+  .travel-hero .hero-copy {
+    color: rgb(255 255 255 / 86%);
+  }
+
+  .travel-hero .hero-badge {
+    border-color: rgb(255 255 255 / 28%);
+    background: rgb(255 255 255 / 14%);
+    color: white;
+  }
+
+  .travel-hero .hero-badge span {
+    color: white;
+  }
+
+  .travel-hero .travel-glow {
+    opacity: 0.18;
+  }
+
+  .travel-hero .hero-widget {
+    transition: transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease;
+  }
+
+  .travel-hero .hero-widget:hover {
+    transform: translateY(-6px) scale(1.015);
+    border-color: rgb(255 255 255 / 78%);
+    box-shadow: 0 24px 52px rgb(5 26 21 / 24%);
+  }
+
+  .planner-shell,
+  .planner-widget,
+  .trip-result-card {
+    transition: transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease;
+  }
+
+  .planner-choice {
+    transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease,
+      background-color 220ms ease;
+  }
+
+  .planner-choice:hover {
+    transform: translateY(-5px) scale(1.015);
+    box-shadow: 0 16px 32px rgb(22 61 46 / 12%);
+  }
+
+  .trip-result-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 42px rgb(22 61 46 / 10%);
+  }
+
+  .dark .planner-choice:hover {
+    box-shadow: 0 16px 32px rgb(0 0 0 / 24%);
+  }
+
+  .travel-page button:not(:disabled),
+  .travel-page a.group {
+    transition: transform 220ms ease, box-shadow 220ms ease, filter 220ms ease;
+  }
+
+  .travel-page button:not(:disabled):hover:not(.planner-choice),
+  .travel-page a.group:hover {
+    transform: translateY(-2px) scale(1.015);
+    filter: brightness(1.035);
+  }
+
+  header button:not(:disabled):hover {
+    transform: translateY(-2px) scale(1.04);
+  }
+
+  .travel-page button:not(:disabled):active,
+  .travel-page a.group:active {
+    transform: scale(0.98);
+  }
+
+  .travel-page :is(input, select, textarea) {
+    transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+  }
+
+  .travel-page :is(input, select, textarea):focus-visible {
+    border-color: var(--ring);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--ring) 20%, transparent);
+  }
+
+  .dark .planner-choice p.text-gray-900,
+  .dark .planner-choice p.text-gray-700 {
+    color: var(--foreground);
+  }
+
+  .dark .planner-choice p.text-gray-500 {
+    color: var(--muted-foreground);
+  }
+
   .dark .travel-page {
     background:
       radial-gradient(ellipse at 12% 18%, rgb(40 91 64 / 26%), transparent 34%),
@@ -265,7 +409,11 @@
   }
 
   .route-stage {
-    animation: routeEnter 420ms ease both;
+    animation: routeEnter 560ms ease both;
+  }
+
+  .route-stage .travel-page {
+    animation: pageFocus 620ms ease both;
   }
 
   .route-loader {
@@ -337,11 +485,43 @@
 @keyframes routeEnter {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    filter: blur(8px);
+    transform: translateY(10px) scale(0.995);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pageFocus {
+  from {
+    filter: blur(6px);
+  }
+  to {
+    filter: blur(0);
+  }
+}
+
+@keyframes travelClouds {
+  from {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(2%, 1%, 0) scale(1.08);
+  }
+}
+
+@keyframes backgroundFlight {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-8deg);
+  }
+  48% {
+    transform: translate3d(50vw, -1.5rem, 0) rotate(-2deg);
+  }
+  100% {
+    transform: translate3d(110vw, 0.5rem, 0) rotate(5deg);
   }
 }
 
@@ -368,6 +548,17 @@
   }
   to {
     transform: scale(1.08);
+  }
+}
+
+@keyframes heroLandscapeDrift {
+  from {
+    background-position: center, 48% 52%;
+    background-size: cover, 110% 110%;
+  }
+  to {
+    background-position: center, 54% 46%;
+    background-size: cover, 116% 116%;
   }
 }
 

@@ -2,6 +2,7 @@ import {
   CalendarDays,
   Clock3,
   Compass,
+  Download,
   Landmark,
   MapPin,
   Plane,
@@ -15,6 +16,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { apiRequest } from "@/lib/api";
+import { downloadItineraryPdf } from "@/lib/itineraryPdf";
 
 const timeSlots = [
   "9:00 AM - 11:30 AM",
@@ -296,9 +298,18 @@ const TripResult = ({ currentUser }) => {
         />
         <div className="absolute inset-0 bg-black/45" />
         <div className="absolute bottom-10 left-8 right-8 text-white">
-          <Button asChild variant="outline" className="bg-white/20 border-white/30 text-white hover:bg-white/30 mb-4 text-base h-10 px-5">
-            <Link to="/create-trip">Plan Another Trip</Link>
-          </Button>
+          <div className="mb-4 flex flex-wrap gap-3">
+            <Button
+              onClick={() => downloadItineraryPdf(tripData, daysPlan)}
+              className="h-10 border border-white/30 bg-white/20 px-5 text-base text-white hover:bg-white/30"
+            >
+              <Download className="mr-2 h-4 w-4" />
+              Download itinerary PDF
+            </Button>
+            <Button asChild variant="outline" className="h-10 border-white/30 bg-white/20 px-5 text-base text-white hover:bg-white/30">
+              <Link to="/create-trip">Plan Another Trip</Link>
+            </Button>
+          </div>
           <h1 className="text-6xl md:text-7xl font-black leading-tight tracking-tight">
             {destinationCity}
           </h1>
@@ -334,7 +345,7 @@ const TripResult = ({ currentUser }) => {
           </p>
         )}
         <div className="grid lg:grid-cols-[minmax(0,1fr),420px] gap-7">
-          <div className="bg-white/90 dark:bg-slate-900/90 border border-gray-200 dark:border-slate-800 rounded-2xl p-6 md:p-7 backdrop-blur-md">
+          <div className="trip-result-card bg-white/90 dark:bg-slate-900/90 border border-gray-200 dark:border-slate-800 rounded-2xl p-6 md:p-7 backdrop-blur-md">
             <h2 className="text-2xl md:text-3xl font-bold mb-6 dark:text-slate-100">Your Daily Plan</h2>
 
             <div className="space-y-6">
@@ -495,7 +506,7 @@ const TripResult = ({ currentUser }) => {
           </div>
 
           <div className="space-y-4">
-            <div className="bg-white/90 dark:bg-slate-900/90 border border-gray-200 dark:border-slate-800 rounded-2xl p-4 backdrop-blur-md">
+            <div className="trip-result-card bg-white/90 dark:bg-slate-900/90 border border-gray-200 dark:border-slate-800 rounded-2xl p-4 backdrop-blur-md">
               <h3 className="text-2xl font-bold mb-3 dark:text-slate-100">Flight fare guidance</h3>
               <div className="space-y-2 text-base">
                 <p className="flex items-center gap-2 text-gray-700 dark:text-slate-200">
@@ -512,7 +523,7 @@ const TripResult = ({ currentUser }) => {
               </div>
             </div>
 
-            <div className="bg-white/90 dark:bg-slate-900/90 border border-gray-200 dark:border-slate-800 rounded-2xl overflow-hidden backdrop-blur-md">
+            <div className="trip-result-card bg-white/90 dark:bg-slate-900/90 border border-gray-200 dark:border-slate-800 rounded-2xl overflow-hidden backdrop-blur-md">
               <a
                 href={toSearchUrl(`${hotelInfo.name} ${hotelInfo.address}`)}
                 target="_blank"
@@ -562,7 +573,7 @@ const TripResult = ({ currentUser }) => {
               </div>
             </div>
 
-            <div className="bg-white/90 dark:bg-slate-900/90 border border-gray-200 dark:border-slate-800 rounded-2xl p-4 backdrop-blur-md">
+            <div className="trip-result-card bg-white/90 dark:bg-slate-900/90 border border-gray-200 dark:border-slate-800 rounded-2xl p-4 backdrop-blur-md">
               <h3 className="text-2xl font-bold mb-3 dark:text-slate-100">Stay types to compare</h3>
               <div className="space-y-3">
                 {recommendedHotels.map((hotel) => (
@@ -598,7 +609,7 @@ const TripResult = ({ currentUser }) => {
               </div>
             </div>
 
-            <div className="bg-white/90 dark:bg-slate-900/90 border border-gray-200 dark:border-slate-800 rounded-2xl p-4 backdrop-blur-md">
+            <div className="trip-result-card bg-white/90 dark:bg-slate-900/90 border border-gray-200 dark:border-slate-800 rounded-2xl p-4 backdrop-blur-md">
               <h3 className="text-2xl font-bold mb-3 dark:text-slate-100">Explore More</h3>
               <div className="space-y-3">
                 {topHighlights.slice(0, 3).map((item, idx) => (
@@ -624,7 +635,7 @@ const TripResult = ({ currentUser }) => {
               </div>
             </div>
 
-            <div className="bg-white/90 dark:bg-slate-900/90 border border-gray-200 dark:border-slate-800 rounded-2xl p-4 backdrop-blur-md">
+            <div className="trip-result-card bg-white/90 dark:bg-slate-900/90 border border-gray-200 dark:border-slate-800 rounded-2xl p-4 backdrop-blur-md">
               <h3 className="text-2xl font-bold mb-3 dark:text-slate-100">Trip Overview</h3>
               <div className="space-y-2 text-base">
                 <div className="flexBetween">

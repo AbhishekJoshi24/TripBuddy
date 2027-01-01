@@ -316,10 +316,10 @@ const CreateTrip = ({ currentUser }) => {
                         key={item.id}
                         type="button"
                         onClick={() => setFormData({ ...formData, budget: item.id })}
-                        className={`border rounded-2xl p-5 text-left transition cursor-pointer shadow-sm ${
+                        className={`planner-choice border rounded-2xl p-5 text-left transition cursor-pointer shadow-sm dark:bg-slate-800/80 dark:text-slate-100 ${
                           formData.budget === item.id
-                            ? "border-indigo-500 bg-indigo-50"
-                            : "border-gray-200 hover:border-indigo-200 hover:-translate-y-0.5"
+                            ? "border-indigo-500 bg-indigo-50 dark:border-indigo-400 dark:bg-indigo-950/60"
+                            : "border-gray-200 bg-white/80 hover:border-indigo-200 dark:border-slate-700"
                         }`}
                       >
                         <DollarSign className="text-indigo-600 mb-3" />
@@ -363,10 +363,10 @@ const CreateTrip = ({ currentUser }) => {
                         key={item.id}
                         type="button"
                         onClick={() => setFormData({ ...formData, traveler: item.id })}
-                        className={`border rounded-2xl p-5 text-left transition cursor-pointer shadow-sm ${
+                        className={`planner-choice border rounded-2xl p-5 text-left transition cursor-pointer shadow-sm dark:bg-slate-800/80 dark:text-slate-100 ${
                           formData.traveler === item.id
-                            ? "border-indigo-500 bg-indigo-50"
-                            : "border-gray-200 hover:border-indigo-200 hover:-translate-y-0.5"
+                            ? "border-indigo-500 bg-indigo-50 dark:border-indigo-400 dark:bg-indigo-950/60"
+                            : "border-gray-200 bg-white/80 hover:border-indigo-200 dark:border-slate-700"
                         }`}
                       >
                         <Users className="text-indigo-600 mb-3" />
